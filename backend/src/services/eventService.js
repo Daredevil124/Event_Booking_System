@@ -1,7 +1,8 @@
 const prisma = require('../config/db');
-const { BadRequestError, ConflictError, NotFoundError } = require('../utils/errors');
+const { BadRequestError, ConflictError } = require('../utils/errors');
 const { validateEventInput, validateEventUpdateInput } = require('../utils/validators');
 const { serializeEvent } = require('../utils/serializers');
+const { findEventOrFail } = require('../utils/dbHelpers');
 
 function parseOptionalPrice(raw, label) {
   if (raw === undefined || raw === '') return undefined;
@@ -106,10 +107,7 @@ async function searchEvents(query) {
 }
 
 async function updateEvent(id, payload) {
-  const existing = await prisma.event.findUnique({ where: { id } });
-  if (!existing) {
-    throw new NotFoundError('Event not found');
-  }
+  await findEventOrFail(id);
 
   const data = validateEventUpdateInput(payload);
 
@@ -130,10 +128,7 @@ async function updateEvent(id, payload) {
 }
 
 async function deleteEvent(id) {
-  const existing = await prisma.event.findUnique({ where: { id } });
-  if (!existing) {
-    throw new NotFoundError('Event not found');
-  }
+  await findEventOrFail(id);
 
   await prisma.event.delete({ where: { id } });
 }

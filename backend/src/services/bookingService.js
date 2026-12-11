@@ -2,16 +2,14 @@ const prisma = require('../config/db');
 const { BadRequestError, ForbiddenError, NotFoundError } = require('../utils/errors');
 const { validateTicketCount, validatePositiveInteger } = require('../utils/validators');
 const { serializeBooking, serializeEvent } = require('../utils/serializers');
+const { findEventOrFail } = require('../utils/dbHelpers');
 
 async function bookTickets(userId, eventId, tickets) {
   const ticketCount = validateTicketCount(tickets);
 
   return prisma.$transaction(async (tx) => {
     const now = new Date();
-    const event = await tx.event.findUnique({ where: { id: eventId } });
-    if (!event) {
-      throw new NotFoundError('Event not found');
-    }
+    const event = await findEventOrFail(eventId, tx);
 
     if (new Date(event.dateTime) <= now) {
       throw new BadRequestError('Cannot book tickets for an event that has already started or passed');
@@ -57,11 +55,7 @@ async function bookTickets(userId, eventId, tickets) {
 
 async function addSeats(eventId, seats) {
   const seatCount = validatePositiveInteger(seats, 'seats');
-
-  const existing = await prisma.event.findUnique({ where: { id: eventId } });
-  if (!existing) {
-    throw new NotFoundError('Event not found');
-  }
+  await findEventOrFail(eventId);
 
   const updated = await prisma.event.update({
     where: { id: eventId },
