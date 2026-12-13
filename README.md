@@ -115,13 +115,28 @@ npm test
 ```
 This executes all tests in `tests/unit/` and `tests/integration/` and generates a coverage report in `backend/coverage/`.
 
-> **Note:** Remember to run `npm test` locally after `npm install` and attach or paste the resulting test output / coverage report before submitting.
+### Latest Test Report
+- **Test Suites**: 8 passed, 8 total
+- **Tests**: 65 passed, 65 total
+- **Coverage**: 93.69% Statements | 77.29% Branches | 98.33% Functions | 94.75% Lines
+
+![Jest Test Suite and Coverage Report](docs/screenshots/test-report.png)
 
 ---
 
 ## Screenshots
 
-> Add screenshots of your running application here (for example: Login page, Upcoming Events Dashboard, Ticket Booking Modal, My Bookings page, and Admin Panel) in `docs/screenshots/` and embed them below.
+### Upcoming Events Dashboard
+![Upcoming Events Dashboard](docs/screenshots/events-dashboard.png)
+
+### My Bookings & Cancellation
+![My Bookings Page](docs/screenshots/my-bookings.png)
+
+### Admin Control Center
+![Admin Control Center](docs/screenshots/admin-dashboard.png)
+
+### Admin Update Event Modal
+![Update Event Modal](docs/screenshots/update-event-modal.png)
 
 ---
 
