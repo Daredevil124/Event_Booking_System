@@ -74,7 +74,7 @@ docker compose up -d
 ```
 Or ensure a local PostgreSQL server is running with database `event_booking` and update `backend/.env` if your credentials differ from:
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/event_booking?schema=public"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5433/event_booking?schema=public"
 ```
 
 ### 2. Backend Setup
